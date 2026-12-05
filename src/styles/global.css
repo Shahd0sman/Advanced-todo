@@ -1,0 +1,166 @@
+/*
+  Global base styles, crisp pixel rendering rules, and shared pixel UI primitives.
+  Design token variables are defined in ./variables.css.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-brown);
+  color: var(--color-text);
+  font-family: var(--font-pixel-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Preserves crisp pixel edges when sprites or pixel SVGs are scaled */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Shared Pixel Game Button */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--color-surface);
+  color: var(--color-brown);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-pixel-sm), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  font-family: var(--font-pixel-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: transform 80ms steps(2), background-color 80ms steps(2);
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-brown), inset 0 2px 0 rgba(255, 255, 255, 0.6);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pixel-btn--primary {
+  background-color: var(--color-green);
+}
+
+.pixel-btn--accent {
+  background-color: var(--color-yellow);
+}
+
+.pixel-btn--pink {
+  background-color: var(--color-pink);
+}
+
+.pixel-btn--icon {
+  padding: 0.35rem 0.45rem;
+}
+
+/* Shared Pixel Dialog Panel Frame */
+.pixel-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--space-md);
+  background-color: rgba(66, 53, 47, 0.62);
+}
+
+.pixel-panel {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-cream);
+  border: var(--border-width-thick) solid var(--color-brown);
+  box-shadow: var(--shadow-pixel-lg), inset 0 0 0 3px var(--color-surface);
+  animation: pixel-pop 140ms steps(3) forwards;
+}
+
+.pixel-panel--wide {
+  max-width: 680px;
+}
+
+.pixel-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.75rem 1rem;
+  background-color: var(--color-wood);
+  color: var(--color-cream-light);
+  border-bottom: var(--border-width-thick) solid var(--color-brown);
+}
+
+.pixel-panel__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pixel-panel__title {
+  margin: 0;
+  font-family: var(--font-pixel-display);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 var(--color-brown);
+}
+
+.pixel-panel__body {
+  padding: var(--space-lg);
+}
+
+@keyframes pixel-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

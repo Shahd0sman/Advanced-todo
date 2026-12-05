@@ -1,16 +1,63 @@
-# React + Vite
+# 🎮 Cozy Productivity World
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> A cozy pixel-art productivity experience that turns everyday tasks and study sessions into a little adventure.
 
-Currently, two official plugins are available:
+## 🌱 About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Cozy Productivity World is a gamified productivity web application built with React.
 
-## React Compiler
+The idea is to create a virtual pixel-art room where users can manage their daily tasks, organize their time, track their progress, and unlock achievements.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Instead of using a traditional productivity dashboard, users interact with objects inside their virtual room, making productivity feel more fun and engaging.
 
-## Expanding the ESLint configuration
+## 🏡 Current Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The project is currently under development.
+
+The current version represents the **first visual concept of the main dashboard**, introducing the initial study room environment and its interactive elements.
+
+The main concept includes:
+
+- 👩‍💻 **Girl Character:** A student sitting at her desk, working on her laptop.
+- ⏰ **Wall Clock:** Planned as an interactive focus timer and Pomodoro controller.
+- 📅 **Calendar:** Designed to display dates and upcoming deadlines.
+- 🕹️ **Arcade Machine:** Planned as a progress center for XP, levels, ranks, and achievements.
+- 🪴 **Study Room:** A cozy pixel-art environment that will evolve as users make progress.
+
+The current design is an early prototype, and both the visual experience and functionality are still being developed.
+
+### 📸 Preview
+
+![Cozy Productivity World — Girl's Study Room](./public/Screenshot%202026-12-05%20213528.png)
+
+## ✨ Planned Features
+
+- Task management and daily goals.
+- Custom deadlines and priorities.
+- Pomodoro and focus timers.
+- Productivity statistics and progress tracking.
+- XP, levels, ranks, and achievements.
+- Character animations and interactions.
+- Customizable rooms and decorations.
+- User authentication and personal profiles.
+
+## 🛠️ Tech Stack
+
+- React
+- JavaScript
+- Vite
+- CSS
+- React Router
+- Lucide React
+
+## 🚧 Development Status
+
+**Status: In Progress**
+
+The project is being developed step by step, starting with the visual design and main room experience before moving into the productivity features and backend integration.
+
+More features and improvements are coming soon!
+
+---
+
+*Small steps, big progress. 🌱*

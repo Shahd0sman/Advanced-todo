@@ -1,0 +1,403 @@
+/*
+  Cozy Pixel-Art Study Room Layout & Layering
+  Uses a 16:9 game viewport stage so wall items, character, desk,
+  and floor furniture remain locked in proper pixel alignment.
+*/
+
+.dashboard-viewport {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  background-color: var(--color-brown);
+  gap: 0.6rem;
+}
+
+.room-frame {
+  position: relative;
+  width: min(100%, 1160px);
+  aspect-ratio: 16 / 9;
+  border: 4px solid #2b211d;
+  box-shadow: 0 0 0 3px var(--color-wood-dark), 0 12px 0 #2b211d;
+  overflow: hidden;
+  background-color: var(--color-cream);
+  user-select: none;
+}
+
+/* =========================================
+   LAYER 1: WALL, WAINSCOTING & WOOD FLOOR
+   ========================================= */
+
+.room-wall {
+  position: absolute;
+  inset: 0 0 34% 0;
+  background-color: var(--color-cream);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-cream) 0px,
+    var(--color-cream) 28px,
+    #efe6d6 28px,
+    #efe6d6 32px
+  );
+}
+
+.room-wainscoting {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34%;
+  height: 12%;
+  background-color: var(--color-wood-light);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 30px,
+    var(--color-wood) 30px,
+    var(--color-wood) 34px
+  );
+  border-top: 4px solid var(--color-brown);
+  border-bottom: 4px solid var(--color-brown);
+}
+
+.room-floor {
+  position: absolute;
+  inset: 66% 0 0 0;
+  background-color: var(--color-wood);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 22px,
+      var(--color-wood-dark) 22px,
+      var(--color-wood-dark) 25px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 68px,
+      rgba(66, 53, 47, 0.25) 68px,
+      rgba(66, 53, 47, 0.25) 71px
+    );
+}
+
+/* Cozy Pixel Rug under the desk */
+.room-rug {
+  position: absolute;
+  left: 24%;
+  bottom: 4%;
+  width: 52%;
+  height: 23%;
+  background-color: var(--color-green);
+  border: 4px solid var(--color-brown);
+  box-shadow:
+    inset 0 0 0 5px var(--color-cream),
+    inset 0 0 0 10px var(--color-pink);
+  z-index: 2;
+}
+
+/* =========================================
+   DECORATIVE ROOM OBJECTS (WINDOW, SHELF, PLANT)
+   ========================================= */
+
+.room-layer {
+  position: absolute;
+}
+
+.room-window {
+  left: 6%;
+  top: 10%;
+  width: 19%;
+  z-index: 3;
+}
+
+.room-window__sprite,
+.room-shelf__sprite,
+.room-floor-plant__sprite,
+.room-character__sprite,
+.room-desk__sprite,
+.room-clock__sprite,
+.room-calendar__sprite,
+.room-arcade__sprite {
+  width: 100%;
+  height: auto;
+}
+
+.room-window__cloud {
+  animation: pixel-cloud-drift 8s steps(6) infinite;
+}
+
+.room-shelf {
+  left: 6%;
+  top: 42%;
+  width: 16%;
+  z-index: 3;
+}
+
+.room-poster {
+  left: 28%;
+  top: 15%;
+  width: 9.5%;
+  z-index: 3;
+}
+
+.room-floor-plant {
+  right: 4%;
+  bottom: 13%;
+  width: 9%;
+  z-index: 7;
+}
+
+/* =========================================
+   INTERACTIVE OBJECTS (CLOCK, CALENDAR, ARCADE)
+   ========================================= */
+
+.room-interactive {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transition: transform 90ms steps(2), filter 90ms steps(2);
+}
+
+.room-interactive:hover,
+.room-interactive:focus-visible {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 0 #E9C46A) drop-shadow(0 0 6px rgba(233, 196, 106, 0.85));
+  outline: none;
+}
+
+.room-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.25rem 0.55rem;
+  background-color: var(--color-yellow);
+  color: var(--color-brown);
+  border: 3px solid var(--color-brown);
+  box-shadow: 2px 2px 0 var(--color-brown);
+  font-family: var(--font-pixel-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.room-interactive:hover .room-tooltip,
+.room-interactive:focus-visible .room-tooltip {
+  opacity: 1;
+}
+
+/* Wall Clock */
+.room-clock {
+  left: 42.5%;
+  top: 9%;
+  width: 12%;
+  z-index: 4;
+}
+
+.room-clock__live-badge {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  transform: translateX(-50%);
+  padding: 0.12rem 0.45rem;
+  background-color: var(--color-brown);
+  color: var(--color-yellow);
+  border: 2px solid var(--color-cream-light);
+  font-family: var(--font-pixel-display);
+  font-size: 0.55rem;
+  white-space: nowrap;
+}
+
+/* Wall Calendar */
+.room-calendar {
+  left: 59%;
+  top: 13%;
+  width: 10%;
+  z-index: 4;
+}
+
+.room-calendar__frame {
+  position: relative;
+  width: 100%;
+}
+
+.room-calendar__month {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-pixel-display);
+  font-size: clamp(0.38rem, 0.78vw, 0.58rem);
+  color: var(--color-brown);
+  pointer-events: none;
+}
+
+.room-calendar__day {
+  position: absolute;
+  top: 43%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-pixel-display);
+  font-size: clamp(0.55rem, 1.15vw, 0.9rem);
+  color: var(--color-brown);
+  pointer-events: none;
+}
+
+/* Arcade Machine */
+.room-arcade {
+  right: 12.5%;
+  bottom: 14%;
+  width: 14.5%;
+  z-index: 8;
+}
+
+.room-arcade__screen-glow {
+  animation: pixel-arcade-pulse 1.8s steps(2) infinite;
+}
+
+/* =========================================
+   CENTER SCENE: GIRL CHARACTER & STUDY DESK
+   ========================================= */
+
+.room-character {
+  left: 40.5%;
+  bottom: 26%;
+  width: 17%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.room-character--studying .room-character__sprite {
+  animation: pixel-character-breathe 2.4s steps(2) infinite;
+}
+
+.room-character--focused .room-character__arms {
+  animation: pixel-character-type 0.5s steps(2) infinite;
+}
+
+.room-desk {
+  left: 26%;
+  bottom: 9%;
+  width: 46%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.room-desk__steam {
+  animation: pixel-steam-rise 1.6s steps(3) infinite;
+}
+
+/* =========================================
+   SUBTLE GAME HUD STRIP BELOW ROOM
+   ========================================= */
+
+.room-hud-bar {
+  width: min(100%, 1160px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  background-color: var(--color-cream);
+  border: 3px solid #2b211d;
+  box-shadow: 4px 4px 0 #2b211d;
+}
+
+.room-hud-bar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.room-hud-bar__title {
+  font-family: var(--font-pixel-display);
+  font-size: 0.7rem;
+  color: var(--color-brown);
+}
+
+.room-hud-bar__hint {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.room-hud-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* =========================================
+   PIXEL KEYFRAME ANIMATIONS
+   ========================================= */
+
+@keyframes pixel-character-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes pixel-character-type {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes pixel-steam-rise {
+  0% {
+    transform: translateY(1px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-1px);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes pixel-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes pixel-arcade-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 720px) {
+  .room-hud-bar__hint {
+    display: none;
+  }
+}

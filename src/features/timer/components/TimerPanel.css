@@ -1,0 +1,106 @@
+.timer-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-bottom: var(--space-md);
+}
+
+.timer-tab {
+  padding: 0.5rem 0.35rem;
+  background-color: var(--color-surface-muted);
+  border: var(--border-width) solid var(--color-brown);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+  transition: background-color 80ms steps(2), transform 80ms steps(2);
+}
+
+.timer-tab:hover {
+  background-color: var(--color-surface);
+}
+
+.timer-tab--active {
+  background-color: var(--color-yellow);
+  box-shadow: var(--shadow-pixel-sm);
+  transform: translate(-1px, -1px);
+}
+
+.timer-screen {
+  background-color: var(--color-brown);
+  color: var(--color-cream-light);
+  border: var(--border-width-thick) solid var(--color-brown);
+  box-shadow: inset 0 0 0 3px var(--color-wood-dark);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.timer-screen__mode {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-yellow);
+  margin-bottom: 0.35rem;
+}
+
+.timer-screen__digits {
+  font-family: var(--font-pixel-display);
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  letter-spacing: 0.08em;
+  color: var(--color-cream-light);
+  margin: 0.25rem 0;
+}
+
+.timer-screen__hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-cream-dark);
+}
+
+.timer-custom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-md);
+  padding: 0.6rem 0.75rem;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-brown);
+}
+
+.timer-custom-row__label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.timer-custom-row__input {
+  width: 4.5rem;
+  padding: 0.25rem 0.4rem;
+  text-align: center;
+  font-weight: 700;
+  background-color: var(--color-cream);
+  border: var(--border-width) solid var(--color-brown);
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.timer-status-banner {
+  margin-top: var(--space-md);
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-pink);
+  border: var(--border-width) solid var(--color-brown);
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .timer-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

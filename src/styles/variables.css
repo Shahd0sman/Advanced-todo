@@ -1,0 +1,57 @@
+/*
+  Design Tokens for Cozy Productivity World
+  All colors, spacing, pixel borders, and typography variables live here
+  so our cozy pixel-art theme stays consistent across the entire app.
+*/
+
+:root {
+  /* Core Cozy Pixel Palette */
+  --color-cream: #F6F0E6;
+  --color-brown: #42352F;
+  --color-green: #A3B18A;
+  --color-yellow: #E9C46A;
+  --color-pink: #DDA6A0;
+  --color-wood: #9B7653;
+
+  /* Supporting Pixel Shading Tones (derived from core palette) */
+  --color-cream-light: #FFFBF4;
+  --color-cream-dark: #E8DEC9;
+  --color-wood-light: #B8906B;
+  --color-wood-dark: #7A5A3E;
+  --color-green-dark: #7F8E68;
+  --color-yellow-dark: #C9A246;
+  --color-pink-dark: #BA807A;
+  --color-brown-muted: #6E5C53;
+
+  /* Semantic Surface & Text Tokens */
+  --color-bg: var(--color-cream);
+  --color-surface: var(--color-cream-light);
+  --color-surface-muted: var(--color-cream-dark);
+  --color-text: var(--color-brown);
+  --color-text-muted: var(--color-brown-muted);
+  --color-border: var(--color-brown);
+
+  /* Semantic Accent Tokens */
+  --color-primary: var(--color-green);
+  --color-accent: var(--color-yellow);
+  --color-highlight: var(--color-pink);
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  /* Crisp Pixel Borders & Hard Shadows */
+  --border-width: 3px;
+  --border-width-thick: 4px;
+  --shadow-pixel: 4px 4px 0 var(--color-brown);
+  --shadow-pixel-sm: 2px 2px 0 var(--color-brown);
+  --shadow-pixel-lg: 6px 6px 0 var(--color-brown);
+
+  /* Pixel Typography with clean monospace fallback */
+  --font-pixel-display: 'Press Start 2P', 'Courier New', ui-monospace, monospace;
+  --font-pixel-body: 'Pixelify Sans', 'Courier New', ui-monospace, monospace;
+  --font-mono: 'Courier New', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
